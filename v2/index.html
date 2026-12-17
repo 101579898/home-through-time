@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Through Time · Two Doors</title>
+<meta name="description" content="An exhibition of possible lives: memories built, broken, carried and rebuilt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;300;400&family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12100e;--ink-2:#1c1a18;--card:rgba(28,26,24,.86);--line:rgba(217,196,174,.28);
+  --beige:#d9c4ae;--paper:#ece2d0;--muted:#a8998a;--amber:#c99a5b;--rust:#a8553a;
+  --f-display:"Instrument Serif","Times New Roman",serif;--f-label:"Antonio","Arial Narrow",sans-serif;
+  --f-body:"DM Sans",system-ui,sans-serif;--f-type:"Special Elite","Courier New",monospace;
+  --gutter:clamp(18px,4vw,64px);color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);scroll-behavior:smooth}
+body{background:var(--ink);color:var(--beige);font:300 16px/1.55 var(--f-body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+::selection{background:var(--amber);color:var(--ink)}
+
+/* film atmosphere */
+.fx{position:fixed;inset:0;pointer-events:none;z-index:90}
+.fx-grain{inset:-50%;opacity:.12;mix-blend-mode:overlay;animation:grain .6s steps(6) infinite;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-6%,4%)}50%{transform:translate(5%,-7%)}75%{transform:translate(-3%,9%)}100%{transform:translate(0,0)}}
+.fx-vignette{background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);z-index:89}
+
+/* type */
+.eyebrow{font-family:var(--f-label);font-weight:300;letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--muted)}
+.display{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-height:.86;font-size:clamp(60px,12vw,190px);color:var(--paper)}
+.h2{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:clamp(36px,5vw,76px);line-height:1;color:var(--paper)}
+.num{font-family:var(--f-label);font-weight:200;font-size:clamp(56px,8vw,130px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(236,226,208,.65);display:block;margin-bottom:10px}
+.lead{font-family:var(--f-display);font-style:italic;font-size:clamp(20px,2vw,28px);line-height:1.25;color:var(--paper);max-width:40ch}
+.body{max-width:60ch;font-size:clamp(16px,1.2vw,18px)}
+.type{font-family:var(--f-type);font-size:13px;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gutter)}
+section{position:relative;padding:16vh 0}
+.head{display:grid;gap:14px;margin-bottom:7vh}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* buttons */
+.btn{display:inline-block;border:1px solid var(--beige);padding:12px 20px;font-family:var(--f-label);letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--paper);text-decoration:none;transition:background .3s,color .3s,border-color .3s}
+.btn:hover,.btn:focus-visible{background:var(--paper);color:var(--ink)}
+.btn.amber{border-color:var(--amber);color:var(--amber)}
+.btn.amber:hover{background:var(--amber);color:var(--ink)}
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.choice{border:1px solid var(--line);padding:12px 18px;background:rgba(28,26,24,.6);font-size:15px;transition:border-color .3s,background .3s}
+.choice:hover{border-color:var(--beige)}
+.choice[aria-pressed=true]{border-color:var(--amber);background:rgba(201,154,91,.14);color:var(--amber)}
+
+/* polaroid prints */
+.print{position:relative;background:#efe6d4;padding:10px 10px 40px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.4);transform:rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .8s,opacity .8s}
+.print .im{aspect-ratio:4/5;overflow:hidden;background:#2b241d}
+.print img{width:100%;height:100%;object-fit:cover;filter:sepia(.75) contrast(1.05) brightness(.9);transition:filter .6s}
+.print .note{aspect-ratio:4/5;display:grid;place-items:center;padding:16px;text-align:center;font-family:var(--f-type);font-size:15px;line-height:1.4;color:#3c3026;
+  background:radial-gradient(circle at 40% 30%,#f4ecdc,#e2d3b8)}
+.print figcaption{position:absolute;left:12px;right:12px;bottom:11px;font-family:var(--f-type);font-size:12px;color:#5b4c3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* cover */
+.cover{height:100vh;min-height:620px;padding:0;overflow:hidden}
+.cover-bg{position:absolute;inset:0;background:url("../assets/0.jpg") center/cover;filter:sepia(.6) brightness(.32) contrast(1.1)}
+.cover-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,10,.7),transparent 70%),radial-gradient(ellipse at 30% 60%,transparent 20%,rgba(14,12,10,.85) 85%)}
+.cover .print{position:absolute;width:clamp(120px,14vw,210px)}
+.cover .p1{right:8%;top:10%;--r:6deg}.cover .p2{right:24%;top:24%;--r:-5deg}.cover .p3{right:5%;top:46%;--r:-3deg}
+.cover-copy{position:absolute;left:var(--gutter);bottom:clamp(70px,13vh,150px);max-width:min(980px,90vw);z-index:2}
+.cover-copy .display{margin:14px 0 22px;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.scroll-cue{position:absolute;right:var(--gutter);bottom:30px;font-family:var(--f-label);letter-spacing:.25em;text-transform:uppercase;font-size:11px;color:var(--muted)}
+
+/* question */
+.question{text-align:left}
+.question .h2{max-width:20ch}
+.objects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;max-width:640px}
+.obj{border:1px solid var(--line);padding:22px 14px 16px;text-align:center;background:rgba(28,26,24,.6);transition:border-color .3s,background .3s,transform .3s}
+.obj:hover{border-color:var(--beige);transform:translateY(-3px)}
+.obj[aria-pressed=true]{border-color:var(--amber);background:rgba(201,154,91,.12)}
+.obj svg{width:46px;height:46px;stroke:var(--amber);fill:none;stroke-width:1.3;margin:0 auto 10px}
+.obj b{display:block;font-family:var(--f-label);font-weight:400;letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:var(--paper)}
+.pinned{position:fixed;left:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;background:rgba(18,16,14,.85);border:1px solid var(--line);backdrop-filter:blur(6px);opacity:0;transform:translateY(16px);transition:.5s;pointer-events:none}
+.pinned.show{opacity:1;transform:none}
+.pinned svg{width:26px;height:26px;stroke:var(--amber);fill:none;stroke-width:1.3}
+.pinned span{font-family:var(--f-type);font-size:12px;color:var(--paper)}
+
+/* progress rail */
+.rail{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:85;display:grid;gap:18px}
+.rail a{position:relative;display:block;width:10px;height:10px;border-radius:50%;border:1px solid rgba(217,196,174,.45);background:var(--ink);transition:.4s}
+.rail a.on{background:var(--amber);border-color:var(--paper);box-shadow:0 0 0 4px rgba(201,154,91,.22)}
+.rail a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--f-label);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);opacity:0;transition:.3s;pointer-events:none}
+.rail a:hover span,.rail a:focus-visible span{opacity:1}
+
+/* 01 memory wall */
+.foundation{background:linear-gradient(var(--ink),#1a1511 50%,var(--ink))}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(14px,2vw,28px)}
+.wall .print{cursor:pointer}
+.wall .print:not(.lit) img{filter:sepia(.9) brightness(.55)}
+.wall .print:not(.lit) .note{filter:brightness(.6)}
+.wall .print.lit{transform:rotate(0) translateY(-6px)}
+.wall .print.lit img{filter:sepia(.25) brightness(1)}
+.wall-hint{margin-top:26px}
+.count{color:var(--amber)}
+
+/* 02 disruption */
+.disruption{background:#0d0c0b}
+.wall.broken .print{cursor:default}
+.wall.broken .print.gone{background:rgba(239,230,212,.1);box-shadow:none;transform:rotate(var(--r)) translate(var(--dx,0),40px)}
+.wall.broken .print.gone .im,.wall.broken .print.gone .note,.wall.broken .print.gone figcaption{opacity:.12;filter:blur(2px) grayscale(1);transition:opacity .8s,filter .8s}
+.stamp{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);border:2px dashed rgba(168,85,58,.85);color:#c46a4a;padding:4px 10px;font-family:var(--f-label);letter-spacing:.2em;font-size:13px;text-transform:uppercase;background:rgba(18,16,14,.6);opacity:0;transition:opacity .6s .6s}
+.gone .stamp{opacity:1}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,44px);margin-top:8vh;max-width:620px}
+.door{position:relative;aspect-ratio:3/4.2;max-height:70vh;border-radius:999px 999px 0 0;overflow:hidden;border:1px solid var(--line);text-align:left;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;transition:border-color .4s,opacity .5s,transform .5s}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.8) brightness(.4);transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .6s}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(14,12,10,.9))}
+.door>*:not(img){position:relative;z-index:1}
+.door:hover img{transform:scale(1.06);filter:sepia(.4) brightness(.6)}
+.door:hover{border-color:var(--paper)}
+.door .verb{font-family:var(--f-display);font-size:clamp(40px,5vw,72px);text-transform:uppercase;color:var(--paper);line-height:1}
+.door .sub{font-family:var(--f-label);letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--amber);margin-top:6px}
+.doors.chosen .door:not(.picked){opacity:.35}
+.door.picked{border-color:var(--amber)}
+.door.picked img{filter:sepia(.2) brightness(.65)}
+.cost-note{margin-top:28px;min-height:1.6em;font-family:var(--f-type);font-size:15px;color:var(--amber)}
+
+/* 03 two monitors */
+.continuity{background:linear-gradient(var(--ink),#171310)}
+.tvs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,48px)}
+.tv{background:linear-gradient(160deg,#3a3129,#1f1a15);border-radius:22px;padding:22px 22px 46px;box-shadow:0 40px 70px -30px rgba(0,0,0,.9),inset 0 2px 0 rgba(255,255,255,.06);position:relative}
+.tv.you{box-shadow:0 40px 70px -30px rgba(0,0,0,.9),0 0 0 1px var(--amber)}
+.screen{position:relative;aspect-ratio:4/3;border-radius:16px/22px;overflow:hidden;background:#000}
+.screen img{width:100%;height:100%;object-fit:cover;transform:scale(1.05)}
+.tv.stay .screen img{filter:sepia(.6) saturate(1.2) brightness(.75)}
+.tv.leave .screen img{filter:saturate(.5) hue-rotate(170deg) sepia(.25) brightness(.7)}
+.screen::before{content:"";position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(180deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px);pointer-events:none}
+.screen::after{content:"";position:absolute;inset:0;z-index:1;box-shadow:inset 0 0 60px rgba(0,0,0,.85);border-radius:inherit}
+.screen .cap{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;font-family:var(--f-type);font-size:clamp(13px,1.2vw,16px);color:#fff6e6;text-shadow:0 1px 8px #000;transition:opacity .6s}
+.screen .rec{position:absolute;top:12px;left:14px;z-index:2;font-family:var(--f-label);letter-spacing:.2em;font-size:11px;color:#fff6e6}
+.tv-label{position:absolute;left:24px;bottom:14px;font-family:var(--f-label);letter-spacing:.24em;text-transform:uppercase;font-size:11px;color:var(--muted)}
+.tv.you .tv-label{color:var(--amber)}
+.knob{position:absolute;right:22px;bottom:12px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#6a5a4a,#2a221b)}
+.obj-line{margin-top:16px;font-family:var(--f-display);font-style:italic;font-size:clamp(18px,1.6vw,23px);color:var(--paper)}
+.obj-line b{font-family:var(--f-label);font-style:normal;font-weight:300;letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--amber);display:block;margin-bottom:4px}
+
+/* 04 rebuilding */
+.rebuilding{background:#14110f}
+.kept{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.kcard{position:relative;padding:28px 20px 18px;color:#2f251c;background:radial-gradient(circle at 40% 25%,#f1e7d3,#dccaa9);box-shadow:0 22px 34px -20px rgba(0,0,0,.9),inset 0 0 30px rgba(120,90,50,.3);transform:rotate(var(--r,0deg));transition:transform .5s,opacity .6s}
+.kcard .pin{position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9826a,#8a3b22)}
+.kcard p{font-family:var(--f-type);font-size:14px;line-height:1.45}
+.kcard .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.kcard .acts button{font-family:var(--f-label);letter-spacing:.14em;text-transform:uppercase;font-size:11px;padding:5px 9px;border:1px solid rgba(60,45,35,.4);color:#5a4532}
+.kcard .acts button[aria-pressed=true]{background:#2f251c;color:#efe6d4;border-color:#2f251c}
+.kcard .state{display:block;margin-top:10px;font-family:var(--f-display);font-style:italic;font-size:17px;color:#7a3b22;min-height:1.3em}
+.kcard.let-go{opacity:.4}
+.kcard.grow{transform:rotate(0) scale(1.04)}
+.costs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin-top:12vh}
+.cost{border:1px solid var(--line);background:var(--card);padding:26px}
+.cost.you{border-color:var(--amber)}
+.cost h3{font-family:var(--f-display);font-weight:400;font-size:clamp(30px,3vw,46px);text-transform:uppercase;color:var(--paper);line-height:1;margin:6px 0 16px}
+.cost dl{display:grid;gap:12px}
+.cost dt{font-family:var(--f-label);letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--amber)}
+.cost dd{color:var(--paper)}
+.both{margin-top:26px;font-family:var(--f-display);font-style:italic;font-size:clamp(22px,2.2vw,32px);color:var(--paper);text-align:center}
+
+/* quiet room */
+.quiet{min-height:130vh;display:grid;place-items:center;background:#070606;text-align:center}
+.quiet p:not(.eyebrow){font-family:var(--f-display);font-style:italic;font-size:clamp(24px,3vw,44px);color:var(--paper);opacity:0;transition:opacity 3s ease}
+.quiet p+p{margin-top:5vh;font-size:clamp(18px,1.8vw,26px);color:var(--muted);transition-delay:2.5s}
+.quiet.in p{opacity:1}
+.quiet .eyebrow{opacity:.5}
+
+/* two-way door */
+.final{background:linear-gradient(#070606,var(--ink));text-align:center}
+.final .doors{margin:8vh auto 0}
+.final .door{aspect-ratio:3/4}
+.loop{margin-top:20px}
+
+/* house ending */
+.house-sec{text-align:center;background:radial-gradient(ellipse at 50% 40%,#2a2119,#120f0c 75%)}
+.house{position:relative;width:min(460px,82vw);aspect-ratio:1/1;margin:8vh auto 0}
+.house .inside{position:absolute;inset:0;clip-path:polygon(50% 2%,98% 42%,98% 99%,2% 99%,2% 42%)}
+.house .inside img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.55) brightness(.8);opacity:0;transition:opacity 2.4s ease}
+.house .inside img.on{opacity:1}
+.house svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.house polygon{fill:none;stroke:var(--paper);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.house-cap{margin-top:22px}
+.future{max-width:560px;margin:8vh auto 0;text-align:left}
+textarea{width:100%;min-height:110px;margin-top:12px;padding:16px;background:rgba(28,26,24,.7);border:1px solid var(--line);font-family:var(--f-type);font-size:15px;color:var(--paper);resize:vertical}
+textarea:focus{outline:none;border-color:var(--amber)}
+
+/* after */
+.after .result{margin-top:22px;font-family:var(--f-type);color:var(--amber);white-space:pre-line;min-height:1.5em}
+.after .reflect{max-width:640px;margin-top:6vh}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+footer{padding:10vh var(--gutter) 14vh;text-align:center;border-top:1px solid var(--line)}
+footer .credits{font-family:var(--f-type);color:var(--muted);margin-top:10px}
+footer details{max-width:680px;margin:30px auto 0;text-align:left;font-size:14px}
+footer summary{cursor:pointer;font-family:var(--f-label);letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--beige)}
+footer details p{margin-top:12px}
+
+@media (max-width:900px){
+  .wall{grid-template-columns:repeat(3,1fr)}
+  .tvs,.costs{grid-template-columns:1fr}
+  .cover .p2{display:none}
+  .rail{right:8px}.rail a span{display:none}
+}
+@media (max-width:560px){
+  .wall{grid-template-columns:repeat(2,1fr)}
+  .objects{grid-template-columns:repeat(3,1fr);gap:8px}
+  .obj{padding:16px 6px 12px}
+  .cover .print{width:110px}.cover .p3{display:none}
+}
+@media (prefers-reduced-motion:reduce){.fx-grain{animation:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="fx fx-grain" aria-hidden="true"></div>
+<div class="fx fx-vignette" aria-hidden="true"></div>
+
+<nav class="rail" aria-label="Your place in the story">
+  <a href="#question" data-for="question"><span>The question</span></a>
+  <a href="#foundation" data-for="foundation"><span>01 Foundation</span></a>
+  <a href="#disruption" data-for="disruption"><span>02 Disruption</span></a>
+  <a href="#continuity" data-for="continuity"><span>03 Continuity</span></a>
+  <a href="#rebuilding" data-for="rebuilding"><span>04 Rebuilding</span></a>
+  <a href="#quiet" data-for="quiet"><span>The quiet room</span></a>
+  <a href="#final" data-for="final"><span>The door</span></a>
+</nav>
+<div class="pinned" id="pinned" aria-live="polite"></div>
+
+<main>
+<!-- COVER -->
+<section class="cover" id="top">
+  <div class="cover-bg"></div>
+  <figure class="print p1"><div class="im"><img src="../assets/2.jpg" alt="A family meal"></div><figcaption>dinner, everyone talking at once</figcaption></figure>
+  <figure class="print p2"><div class="im"><img src="../assets/1.jpg" alt="A Toronto street"></div><figcaption>a street that isn't yours yet</figcaption></figure>
+  <figure class="print p3"><div class="im"><img src="../assets/3.jpg" alt="Friends sharing food"></div><figcaption>new faces, same recipe</figcaption></figure>
+  <div class="cover-copy">
+    <p class="eyebrow">An exhibition of possible lives · Two doors</p>
+    <h1 class="display">Home<br>through time</h1>
+    <p class="lead">One beginning. Two doors. Memories you build, lose, carry and rebuild, and no promise of how it ends.</p>
+  </div>
+  <p class="scroll-cue">Scroll to begin ↓</p>
+</section>
+
+<!-- QUESTION + OBJECT -->
+<section class="question" id="question">
+  <div class="wrap reveal">
+    <p class="eyebrow">Before the journey</p>
+    <h2 class="h2" style="margin-top:14px">If your life had taken a different path, would home still mean the same thing to you?</h2>
+    <div class="choices" data-phase="before">
+      <button class="choice">I think it would</button>
+      <button class="choice">I'm not sure</button>
+      <button class="choice">I think it would be different</button>
+    </div>
+    <p class="lead" style="margin-top:9vh">Now pick one thing to carry with you.</p>
+    <p class="type" style="margin-top:8px">It stays with you through both lives.</p>
+    <div class="objects" id="objects">
+      <button class="obj" data-obj="mug" aria-pressed="false"><svg viewBox="0 0 48 48"><path d="M10 14h22v18a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8z"/><path d="M32 18h4a5 5 0 0 1 0 10h-4"/><path d="M17 6c-2 3 2 4 0 7M24 6c-2 3 2 4 0 7"/></svg><b>A mug</b></button>
+      <button class="obj" data-obj="scarf" aria-pressed="false"><svg viewBox="0 0 48 48"><path d="M10 12c8 5 20 5 28 0v8c-8 5-20 5-28 0z"/><path d="M28 22l2 18h6l-2-19"/><path d="M30 34h6M30 38h6"/></svg><b>A scarf</b></button>
+      <button class="obj" data-obj="recipe" aria-pressed="false"><svg viewBox="0 0 48 48"><rect x="9" y="10" width="30" height="28" rx="1"/><path d="M14 18h20M14 24h20M14 30h12"/></svg><b>A recipe card</b></button>
+    </div>
+  </div>
+</section>
+
+<!-- 01 FOUNDATION -->
+<section class="foundation" id="foundation">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="num">01</span>
+      <p class="eyebrow">Foundation · building memories</p>
+      <h2 class="h2">Before home had a name.</h2>
+      <p class="body">Home is the part of us we don't notice until something pulls us away from it. These are the moments it's made of. Tap a memory to hold onto it.</p>
+    </div>
+    <div class="wall reveal" id="wall"></div>
+    <p class="type wall-hint">Memories held: <span class="count" id="count">0</span> / 6</p>
+  </div>
+</section>
+
+<!-- 02 DISRUPTION -->
+<section class="disruption" id="disruption">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="num">02</span>
+      <p class="eyebrow">Disruption · memories taken</p>
+      <h2 class="h2">Life changes.<br>Even when we stay.</h2>
+      <p class="body">Sometimes we leave for school or work. Sometimes home is taken from us. Either way, the home we knew doesn't come with us whole.</p>
+    </div>
+    <div class="wall broken" id="brokenWall"></div>
+
+    <div class="head reveal" style="margin-top:14vh;margin-bottom:0">
+      <p class="eyebrow">The first door</p>
+      <p class="lead">Do you stay, or do you leave? Each door takes something. You won't know what until later.</p>
+    </div>
+    <div class="doors" id="firstDoors">
+      <button class="door" data-life="stay"><img src="../assets/0.jpg" alt=""><span class="verb">Stay</span><span class="sub">The familiar becomes different</span></button>
+      <button class="door" data-life="leave"><img src="../assets/1.jpg" alt=""><span class="verb">Leave</span><span class="sub">The unfamiliar becomes possible</span></button>
+    </div>
+    <p class="cost-note" id="costNote" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- 03 CONTINUITY -->
+<section class="continuity" id="continuity">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="num">03</span>
+      <p class="eyebrow">Continuity · the same moment, twice</p>
+      <h2 class="h2">What travels with us?</h2>
+      <p class="body">Whichever door you chose, the other life keeps playing. Same evening. Same recipe. A different meaning.</p>
+    </div>
+    <div class="tvs reveal">
+      <div>
+        <div class="tv stay" id="tvStay"><div class="screen"><span class="rec">● Life A · Stayed</span><img src="../assets/2.jpg" alt="A family dinner at home"><p class="cap"></p></div><span class="tv-label">Life A · Stayed</span><i class="knob"></i></div>
+        <p class="obj-line" id="objStay"></p>
+      </div>
+      <div>
+        <div class="tv leave" id="tvLeave"><div class="screen"><span class="rec">● Life B · Left</span><img src="../assets/3.jpg" alt="Friends sharing food in a new city"><p class="cap"></p></div><span class="tv-label">Life B · Left</span><i class="knob"></i></div>
+        <p class="obj-line" id="objLeave"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 REBUILDING -->
+<section class="rebuilding" id="rebuilding">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="num">04</span>
+      <p class="eyebrow">Rebuilding · what you do with what's left</p>
+      <h2 class="h2">Being known.<br>Not just being somewhere.</h2>
+      <p class="body">These are the memories you held onto. Keep them as they are, share them with someone new, let them grow into something else, or let them go.</p>
+    </div>
+    <div class="kept reveal" id="kept"></div>
+
+    <div class="head reveal" style="margin-top:14vh;margin-bottom:0">
+      <p class="eyebrow">What the first door took</p>
+    </div>
+    <div class="costs reveal" id="costs">
+      <div class="cost" data-life="stay"><p class="eyebrow">Life A</p><h3>Staying</h3><dl><dt>It cost</dt><dd>Watching friends leave, and the neighbourhood change around you.</dd><dt>It gave</dt><dd>Being known without having to explain yourself.</dd></dl></div>
+      <div class="cost" data-life="leave"><p class="eyebrow">Life B</p><h3>Leaving</h3><dl><dt>It cost</dt><dd>The ease of your own language, and the people who understood it.</dd><dt>It gave</dt><dd>A version of yourself you hadn't met yet.</dd></dl></div>
+    </div>
+    <p class="both reveal">Both doors took something. Both doors gave something.</p>
+  </div>
+</section>
+
+<!-- QUIET ROOM -->
+<section class="quiet" id="quiet">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom:6vh">The quiet room</p>
+    <p>Stop here for a moment.</p>
+    <p>Everything you kept is still with you.</p>
+  </div>
+</section>
+
+<!-- TWO-WAY DOOR -->
+<section class="final" id="final">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">The last door</p>
+      <h2 class="h2" style="margin-top:14px">Stay in this home,<br>or find another?</h2>
+      <p class="body" style="margin:18px auto 0">Home isn't a line. It loops. You can go back and live it again, or step forward into memories you haven't made yet.</p>
+    </div>
+    <div class="doors">
+      <button class="door" id="restart"><img src="../assets/2.jpg" alt=""><span class="verb">Restart</span><span class="sub">Begin the loop again</span></button>
+      <button class="door" id="forward"><img src="../assets/3.jpg" alt=""><span class="verb">Keep going</span><span class="sub">Into the unknown</span></button>
+    </div>
+    <p class="type loop" id="loopNote"></p>
+  </div>
+</section>
+
+<!-- HOUSE ENDING -->
+<section class="house-sec" id="house">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">And then?</p>
+      <h2 class="h2" style="margin-top:14px">The house stays.<br>Home keeps changing.</h2>
+    </div>
+    <div class="house" aria-label="A house outline with changing memories inside">
+      <div class="inside" id="inside">
+        <img src="../assets/2.jpg" alt="" class="on"><img src="../assets/0.jpg" alt=""><img src="../assets/3.jpg" alt=""><img src="../assets/1.jpg" alt="">
+      </div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,2 98,42 98,99 2,99 2,42"/></svg>
+    </div>
+    <p class="type house-cap">The ending depends on the memories you make next, so it stays unknown.</p>
+    <div class="future reveal">
+      <p class="lead">Write a memory you haven't made yet.</p>
+      <textarea id="futureMemory" placeholder="One day, I…"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- AFTER -->
+<section class="after" id="after">
+  <div class="wrap reveal">
+    <p class="eyebrow">After the journey</p>
+    <h2 class="h2" style="margin-top:14px">If your life had taken a different path, would home still mean the same thing to you?</h2>
+    <div class="choices" data-phase="after">
+      <button class="choice">I think it would</button>
+      <button class="choice">I'm not sure</button>
+      <button class="choice">I think it would be different</button>
+    </div>
+    <p class="result" id="result" aria-live="polite"></p>
+    <div class="reflect">
+      <p class="lead">Do you understand your first answer differently now?</p>
+      <textarea id="reflection" placeholder="Not whether it changed, but how you see it…"></textarea>
+    </div>
+    <div class="actions">
+      <button class="btn amber" id="save">Save reflection</button>
+      <a class="btn" href="#top">Back to the beginning</a>
+    </div>
+    <p class="type" style="margin-top:16px">Responses stay in this browser. Nothing is sent anywhere.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="eyebrow">Home Through Time · Prototype concept, draft 2</p>
+  <p class="credits">Jada · Irene · Kiara · Julia · Gege</p>
+  <details>
+    <summary>About this draft</summary>
+    <p>This draft combines the two-doors idea, the two monitors and "one object, two lives" into one walk-through, following the timeline: Foundation, Disruption, Continuity, Rebuilding. The lives are fictional scenarios and the illustrations are generated artwork. Neither path is meant to be the better one.</p>
+    <p>The physical exhibit would add what a webpage can't: scent, sound you can change, real objects, and a truly quiet room.</p>
+  </details>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const state={before:null,after:null,object:null,life:null,held:new Set(),actions:{},loops:1};
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='brokenWall')breakWall()}}),{threshold:.2});
+$$('.reveal,.quiet,#brokenWall').forEach(el=>io.observe(el));
+
+/* rail */
+const railIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.rail a').forEach(a=>a.classList.toggle('on',a.dataset.for===e.target.id))}),{rootMargin:'-45% 0px -45% 0px'});
+$$('.rail a').forEach(a=>railIO.observe(document.getElementById(a.dataset.for)));
+
+/* questions */
+$$('.choices').forEach(g=>g.querySelectorAll('.choice').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{g.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));state[g.dataset.phase]=b.textContent;showResult()}}));
+function showResult(){$('#result').textContent=state.before&&state.after?'You started with: '+state.before+'\nNow: '+state.after:''}
+
+/* objects */
+const OBJ={
+  mug:{name:'A mug',icon:$('[data-obj=mug] svg').outerHTML,stay:'The mug sits where it always has. Someone else washes it now.',leave:'The mug was the first thing you unpacked. It makes the new kitchen yours.'},
+  scarf:{name:'A scarf',icon:$('[data-obj=scarf] svg').outerHTML,stay:'The scarf hangs by the door. It smells like everyone.',leave:'The scarf is too thin for this winter. You wear it anyway.'},
+  recipe:{name:'A recipe card',icon:$('[data-obj=recipe] svg').outerHTML,stay:'The recipe card is stained from years of the same hands.',leave:'The recipe card is a photo on your phone now. You still follow it exactly.'}
+};
+$$('.obj').forEach(b=>b.onclick=()=>{$$('.obj').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));state.object=b.dataset.obj;renderObject()});
+function renderObject(){
+  const o=OBJ[state.object];if(!o)return;
+  $('#pinned').innerHTML=o.icon+'<span>Carrying: '+o.name.toLowerCase()+'</span>';$('#pinned').classList.add('show');
+  $('#objStay').innerHTML='<b>Your object · Life A</b>'+o.stay;$('#objLeave').innerHTML='<b>Your object · Life B</b>'+o.leave;
+}
+
+/* memories */
+const MEM=[
+  {img:'../assets/2.jpg',cap:'Sunday dinner',r:-3},
+  {note:'Shoes off at the door. Always.',cap:'a rule',r:2},
+  {img:'../assets/0.jpg',cap:'the street at 7am',r:3},
+  {note:'Grandma humming while she cooks.',cap:'a sound',r:-2},
+  {note:'The song that plays every Tết.',cap:'a song',r:4},
+  {img:'../assets/3.jpg',cap:'friends who stayed late',r:-4}
+];
+const fig=(m,i)=>`<figure class="print" data-i="${i}" style="--r:${m.r}deg">${m.img?`<div class="im"><img src="${m.img}" alt="${m.cap}"></div>`:`<div class="note">${m.note}</div>`}<figcaption>${m.cap}</figcaption></figure>`;
+$('#wall').innerHTML=MEM.map(fig).join('');
+$$('#wall .print').forEach(p=>{p.tabIndex=0;p.setAttribute('role','button');const t=()=>{const i=+p.dataset.i;state.held.has(i)?state.held.delete(i):state.held.add(i);p.classList.toggle('lit');$('#count').textContent=state.held.size;renderKept()};p.onclick=t;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+
+/* disruption: copy of the wall, three memories get taken */
+const STAMPS=['Taken','Faded','Left behind'];
+$('#brokenWall').innerHTML=MEM.map(fig).join('');
+let broken=false;
+function breakWall(){if(broken)return;broken=true;[1,2,4].forEach((idx,k)=>setTimeout(()=>{const p=$(`#brokenWall .print[data-i="${idx}"]`);p.style.setProperty('--dx',(k-1)*20+'px');p.insertAdjacentHTML('beforeend',`<span class="stamp">${STAMPS[k]}</span>`);p.classList.add('gone')},500+k*700))}
+
+/* first door */
+$$('#firstDoors .door').forEach(d=>d.onclick=()=>{
+  state.life=d.dataset.life;$('#firstDoors').classList.add('chosen');
+  $$('#firstDoors .door').forEach(x=>x.classList.toggle('picked',x===d));
+  $('#costNote').textContent='Something was left behind. You\'ll find out what later. The other door doesn\'t disappear: you\'ll see that life too.';
+  $('#tvStay').classList.toggle('you',state.life==='stay');$('#tvLeave').classList.toggle('you',state.life==='leave');
+  $$('#costs .cost').forEach(c=>c.classList.toggle('you',c.dataset.life===state.life));
+  $('#tvStay .tv-label').textContent='Life A · Stayed'+(state.life==='stay'?' · your door':'');
+  $('#tvLeave .tv-label').textContent='Life B · Left'+(state.life==='leave'?' · your door':'');
+});
+
+/* two monitors: same evening, captions cycle together */
+const CAPS={stay:['6:30pm. The recipe, in the same pot as always.','Fewer chairs at the table this year.','Someone new asks how to make it.'],
+            leave:['6:30pm. The recipe, on a video call with Mom.','The ingredients came from three different stores.','Your friends ask for seconds.']};
+let ci=0;const capS=$('#tvStay .cap'),capL=$('#tvLeave .cap');
+function caps(){[capS,capL].forEach(c=>c.style.opacity=0);setTimeout(()=>{capS.textContent=CAPS.stay[ci];capL.textContent=CAPS.leave[ci];[capS,capL].forEach(c=>c.style.opacity=1);ci=(ci+1)%3},600)}
+caps();setInterval(caps,4200);
+
+/* rebuilding: what you held */
+const ACTS={keep:'Kept as it was.',share:'Shared with someone new. Now it belongs to both of you.',grow:'Grown into a new ritual.','let-go':'Let go. It shaped you anyway.'};
+function renderKept(){
+  const list=state.held.size?[...state.held].sort():[0,3];
+  $('#kept').innerHTML=list.map((i,k)=>{const m=MEM[i],a=state.actions[i]||'';
+    return `<div class="kcard ${a}" data-i="${i}" style="--r:${k%2?2:-2}deg"><i class="pin"></i><p>${m.note||m.cap.charAt(0).toUpperCase()+m.cap.slice(1)+'.'}</p><div class="acts">${Object.keys(ACTS).map(x=>`<button data-a="${x}" aria-pressed="${a===x}">${x.replace('-',' ')}</button>`).join('')}</div><span class="state">${a?ACTS[a]:''}</span></div>`}).join('')
+    +(state.held.size?'':'<p class="type" style="grid-column:1/-1">You didn\'t hold any memories, so these found you anyway.</p>');
+  $$('#kept .acts button').forEach(b=>b.onclick=()=>{const i=b.closest('.kcard').dataset.i;state.actions[i]=b.dataset.a;renderKept()});
+}
+renderKept();
+
+/* final door */
+$('#restart').onclick=()=>{
+  state.loops++;state.life=null;broken=false;
+  $('#firstDoors').classList.remove('chosen');$$('#firstDoors .door').forEach(x=>x.classList.remove('picked'));$('#costNote').textContent='';
+  $$('.tv,.cost').forEach(x=>x.classList.remove('you'));
+  $('#brokenWall').innerHTML=MEM.map(fig).join('');$('#brokenWall').classList.remove('in');
+  $('#loopNote').textContent='Loop '+state.loops+'. Your memories came with you.';
+  document.getElementById('foundation').scrollIntoView({behavior:'smooth'});
+};
+$('#forward').onclick=()=>document.getElementById('house').scrollIntoView({behavior:'smooth'});
+
+/* house: inside keeps changing */
+let hi=0;const himgs=$$('#inside img');setInterval(()=>{himgs[hi].classList.remove('on');hi=(hi+1)%himgs.length;himgs[hi].classList.add('on')},3800);
+
+/* save */
+$('#save').onclick=()=>{
+  if(!state.before||!state.after){$('#result').textContent='Choose a response before and after to save your reflection.';return}
+  const data={before:state.before,after:state.after,understandDifferently:$('#reflection').value,object:state.object,firstDoor:state.life,loops:state.loops,futureMemory:$('#futureMemory').value,
+    memories:[...state.held].map(i=>({memory:MEM[i].note||MEM[i].cap,action:state.actions[i]||'none'}))};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='home-reflection.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script>
+</body>
+</html>
