@@ -160,9 +160,41 @@ nav{gap:8px}
 .life-letter p{font-family:'Kalam','Apple Chancery',cursive!important;font-size:clamp(23px,2.5vw,30px)!important;line-height:1.35;color:#503c30!important;font-weight:400;margin:0 0 20px;max-width:none;}
 .life-letter p:last-of-type{font-family:'Parisienne','Apple Chancery',cursive!important;font-size:clamp(24px,3vw,34px)!important;color:#80513e!important;margin-top:30px;}
 .life-letter button{background:transparent!important;color:#67432f!important;border:1px solid #a68a6b!important;padding:10px 18px;}.life-letter button:hover{background:#e2cfad!important;}
-</style><style>.letter-envelope{position:relative;display:block;width:min(360px,90%);height:220px;margin:45px auto 12px;background:#e9d7b7!important;color:#67432f!important;border:1px solid #bda27d!important;box-shadow:0 18px 40px #0005;overflow:hidden;isolation:isolate;transition:transform .5s}.letter-envelope:hover{transform:translateY(-5px) rotate(-1deg)}.letter-envelope:before{content:'';position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.5%,#bda27d 50%,transparent 50.5%),linear-gradient(-32deg,transparent 49.5%,#bda27d 50%,transparent 50.5%);z-index:-1}.letter-envelope:after{content:'';position:absolute;inset:0;background:#f3e5cb;clip-path:polygon(0 0,100% 0,50% 58%);z-index:-1;transform-origin:top;transition:transform .65s}.letter-envelope.open:after{transform:rotateX(180deg)}.letter-envelope .seal{display:grid;place-items:center;margin:45px auto 12px;width:48px;height:48px;border-radius:50%;background:#a15d51;color:#f8e2c7;font-size:25px;box-shadow:0 3px 8px #57372b55}.letter-envelope .address{display:block;font:32px Parisienne,cursive}.letter-envelope .view{display:block;font:12px var(--f-body);margin-top:7px}.life-letter{animation:letterUnfold .8s ease both}.life-letter p{font-size:clamp(20px,2.2vw,26px)!important;line-height:1.55}.life-letter p:first-of-type{color:#98614c!important}.life-letter h3{font-weight:400!important}@keyframes letterUnfold{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.life-letter{animation:none}.letter-envelope,.letter-envelope:after{transition:none}}</style></head><body>
+</style><style>.letter-envelope{position:relative;display:block;width:min(360px,90%);height:220px;margin:45px auto 12px;background:#e9d7b7!important;color:#67432f!important;border:1px solid #bda27d!important;box-shadow:0 18px 40px #0005;overflow:hidden;isolation:isolate;transition:transform .5s}.letter-envelope:hover{transform:translateY(-5px) rotate(-1deg)}.letter-envelope:before{content:'';position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.5%,#bda27d 50%,transparent 50.5%),linear-gradient(-32deg,transparent 49.5%,#bda27d 50%,transparent 50.5%);z-index:-1}.letter-envelope:after{content:'';position:absolute;inset:0;background:#f3e5cb;clip-path:polygon(0 0,100% 0,50% 58%);z-index:-1;transform-origin:top;transition:transform .65s}.letter-envelope.open:after{transform:rotateX(180deg)}.letter-envelope .seal{display:grid;place-items:center;margin:45px auto 12px;width:48px;height:48px;border-radius:50%;background:#a15d51;color:#f8e2c7;font-size:25px;box-shadow:0 3px 8px #57372b55}.letter-envelope .address{display:block;font:32px Parisienne,cursive}.letter-envelope .view{display:block;font:12px var(--f-body);margin-top:7px}.life-letter{animation:letterUnfold .8s ease both}.life-letter p{font-size:clamp(20px,2.2vw,26px)!important;line-height:1.55}.life-letter p:first-of-type{color:#98614c!important}.life-letter h3{font-weight:400!important}@keyframes letterUnfold{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.life-letter{animation:none}.letter-envelope,.letter-envelope:after{transition:none}}<style>
+/* ---------- our stories: the five of us ---------- */
+.stories{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#2a2119,#120f0c 75%)}
+.stories-head{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end}
+.stories-head h2{font-size:clamp(64px,10vw,150px);line-height:.86}
+.stories-head .q{font:italic clamp(22px,2vw,30px)/1.2 var(--f-display);color:#f1e7d3;margin-bottom:14px}
+.album{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(22px,3vw,44px);margin-top:9vh}
+.slot{position:relative;margin:0;background:#efe6d4;padding:10px 10px 64px;box-shadow:0 26px 40px -22px rgba(0,0,0,.95),0 2px 4px rgba(0,0,0,.3);transform:rotate(var(--r));transition:transform .5s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.slot:hover,.slot:focus-visible{transform:rotate(0) scale(1.04);z-index:2;outline:none}
+.slot .ph{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#2b241d}
+.slot .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.15);transition:opacity .8s}
+.slot .ph img.alt{opacity:0}
+.slot.flip .ph img.alt{opacity:1}
+.slot .dev{position:absolute;top:10px;left:10px;right:10px;aspect-ratio:1;z-index:2;background:radial-gradient(circle at 30% 35%,rgba(120,92,62,.85),transparent 45%),radial-gradient(circle at 70% 65%,rgba(74,58,44,.95),transparent 50%),#3a2f25;filter:blur(14px);transition:opacity 2.6s ease;transition-delay:var(--d)}
+.slot .devtxt{position:absolute;top:10px;left:10px;right:10px;aspect-ratio:1;z-index:3;display:grid;place-items:center;font:12px var(--f-type);color:rgba(239,230,212,.7);transition:opacity 1s;transition-delay:var(--d)}
+.album.in .slot .dev,.album.in .slot .devtxt{opacity:0}
+.slot figcaption{position:absolute;left:12px;right:12px;bottom:10px}
+.slot figcaption b{display:block;font:400 26px/1 var(--f-display);color:#2f251c}
+.slot figcaption span{display:block;margin-top:5px;font:11px/1.35 var(--f-type);color:#7a6650}
+.slot figcaption .vi{font-family:var(--f-body);font-style:italic}
+.slot .hint{position:absolute;right:12px;top:-28px;font:11px var(--f-type);color:var(--muted);opacity:0;transition:opacity .3s}
+.slot:hover .hint{opacity:1}
+.booth{display:grid;grid-template-columns:auto 1fr;gap:6vw;align-items:center;margin-top:14vh}
+.strip{background:#f3ece0;padding:12px 12px 18px;width:min(280px,70vw);display:grid;gap:10px;box-shadow:0 30px 50px -24px #000;transform:rotate(-3deg)}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:sepia(.2) contrast(1.05)}
+.strip small{display:block;text-align:center;font:11px var(--f-type);color:#7a6650;margin-top:4px}
+.booth-copy h3{font-size:clamp(34px,4vw,60px);margin:14px 0 18px}
+.booth-copy .wherever{width:min(320px,80%);margin:26px 0 0;filter:sepia(.2) drop-shadow(0 10px 18px #0008);transform:rotate(-2deg)}
+.thanks{margin:12vh auto 0;text-align:center;font:italic clamp(24px,3vw,42px)/1.25 var(--f-display);color:var(--paper);max-width:28ch}
+.credits-line{margin:18px auto 0;max-width:none;text-align:center;font:13px var(--f-type);color:var(--muted)}
+@media(max-width:900px){.album{grid-template-columns:repeat(2,1fr);gap:18px}.slot{padding-bottom:84px}.slot figcaption b{font-size:21px}.slot figcaption span{font-size:10px}.stories-head,.booth{grid-template-columns:1fr}.strip{margin:auto}}
+@media(prefers-reduced-motion:reduce){.slot .dev,.slot .devtxt{display:none}}
+</style></head><body>
 <div class="fx fx-grain" aria-hidden="true"></div><div class="fx fx-vignette" aria-hidden="true"></div>
-<div id="portal" role="dialog" aria-modal="true" aria-label="Enter your chosen life" inert><img alt=""><div class="portal-copy"><div class="ey">A possible life</div><h2></h2><p></p><button id="enterLife">Step inside →</button></div></div><div id="progress" aria-hidden="true"></div><header><strong>Home / Through / Time</strong><nav><a href="#foundation">Foundation</a><a href="#disruption">Disruption</a><a href="#continuity">Continuity</a><a href="#rebuilding">Rebuilding</a><a href="#door">The door</a></nav></header>
+<div id="portal" role="dialog" aria-modal="true" aria-label="Enter your chosen life" inert><img alt=""><div class="portal-copy"><div class="ey">A possible life</div><h2></h2><p></p><button id="enterLife">Step inside →</button></div></div><div id="progress" aria-hidden="true"></div><header><strong>Home / Through / Time</strong><nav><a href="#foundation">Foundation</a><a href="#disruption">Disruption</a><a href="#continuity">Continuity</a><a href="#rebuilding">Rebuilding</a><a href="#door">The door</a><a href="#our-stories">Our stories</a></nav></header>
 <div class="carry" id="carry" aria-live="polite"></div>
 <main>
 <section class="hero" id="top"><img src="../assets/0.jpg" alt="Painted Vietnamese street"><img src="../assets/1.jpg" alt="Painted Toronto street"><div class="overlay"><div class="ey">An exhibition of possible lives</div><h1>Home<br>through time.</h1><p>One beginning. Two doors. No promise of how it ends.</p><a class="pill" href="#before">Begin ↓</a></div></section>
@@ -224,6 +256,35 @@ nav{gap:8px}
   <div class="final-lines"><p>In one life, someone waited for you to come home.</p><p>In another, someone learned to wait for you.</p><h3>Different lives. Still, someone saved you a seat.</h3></div><p id="houseStory" aria-live="polite"></p><p style="margin-top:50px">Write a memory you haven't made yet.</p>
   <textarea id="future" placeholder="One day, I…"></textarea>
 </div></section>
+
+<section class="wrap stories" id="our-stories">
+  <div class="stories-head">
+    <div><div class="ey">Our own photographs &amp; memories</div><h2>Our<br>stories</h2></div>
+    <div><p class="q">What does home look like to you?</p><p>Five of us made this. Before you answer the question again, here is a little of where we each find home.</p></div>
+  </div>
+  <div class="album" id="album">
+    <figure class="slot" tabindex="0" style="--r:-3deg;--d:0s" data-alt="1"><span class="ph"><img src="img/us/kiara-gege-1.jpg" alt="Kiara and Gege under warm gallery lights"><img class="alt" src="img/us/kiara-gege-2.jpg" alt="Kiara and Gege, another take"></span><span class="dev"></span><span class="devtxt">developing…</span><span class="hint">tap for another</span><figcaption><b>Kiara &amp; Gege</b><span>the pink room, Melissa Auf der Maur</span></figcaption></figure>
+    <figure class="slot" tabindex="0" style="--r:2deg;--d:.5s" data-alt="1"><span class="ph"><img src="img/us/jada-sunset.jpg" alt="A lake at sunset with pink clouds"><img class="alt" src="img/us/jada-lake.jpg" alt="The same lake at dusk, ducks on the water"></span><span class="dev"></span><span class="devtxt">developing…</span><span class="hint">tap for another</span><figcaption><b>Jada</b><span>the lake, just before dark</span></figcaption></figure>
+    <figure class="slot" tabindex="0" style="--r:-1.5deg;--d:1s"><span class="ph"><img src="img/us/irene-crop.jpg" alt="Irene's family, holding a baby, on an instant photo" style="transform:scale(1.04)"></span><span class="dev"></span><span class="devtxt">developing…</span><figcaption><b>Irene</b><span>family, on instant film</span></figcaption></figure>
+    <figure class="slot" tabindex="0" style="--r:3deg;--d:1.5s"><span class="ph"><img src="img/us/julia-letter.jpg" alt="An airmail envelope from Saigon with a handwritten heart" style="object-position:50% 40%"></span><span class="dev"></span><span class="devtxt">developing…</span><figcaption><b>Julia</b><span class="vi" lang="vi">“cảm ơn chị của em” ♡</span></figcaption></figure>
+  </div>
+  <div class="booth">
+    <div class="strip" aria-label="Photo strip of the five of us at the museum">
+      <img src="img/us/group-1.jpg" alt="The five of us smiling outside the Melissa Auf der Maur exhibition">
+      <img src="img/us/group-2.jpg" alt="The five of us pulling faces">
+      <img src="img/us/group-3.jpg" alt="The five of us laughing">
+      <small>the five of us · the day it started</small>
+    </div>
+    <div class="booth-copy">
+      <div class="ey">Where this began</div>
+      <h3>One afternoon at a museum.</h3>
+      <p>We walked through someone else's memories, sat in a quiet room, and came out talking about home. This exhibition grew from that day.</p>
+      <img class="wherever" src="img/us/wherever.png" alt="Cut-out words: Wherever you go, go with all your heart">
+    </div>
+  </div>
+  <p class="thanks">Thank you for carrying a little of our home with you.</p>
+  <p class="credits-line">Jada · Irene · Kiara · Julia · Gege</p>
+</section>
 
 <section class="wrap" id="after"><div class="question">
   <div class="ey">After the journey</div>
@@ -360,4 +421,8 @@ const finalPaint=paintBranch;paintBranch=function(){finalPaint();ensureChosenLet
 const finalAction=$('#branchAction').onclick;$('#branchAction').onclick=function(){finalAction();ensureChosenLetter();if(done.size===5)$('#branchNext').textContent='Your memories & a letter ♡';};
 $('#branchNext').onclick=function(){if(!done.has(step))return;if(step<4){step++;paintBranch();return;}ensureChosenLetter();$('#personalReveal').scrollIntoView({behavior:'smooth',block:'start'});};
 const forwardOriginal=$('#forward').onclick;$('#forward').onclick=function(){ensureChosenLetter();forwardOriginal();};
+
+/* our stories: photographs develop when you reach them; tap a print to see another */
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.3}).observe(document.getElementById('album'));
+document.querySelectorAll('.slot[data-alt]').forEach(s=>{const t=()=>s.classList.toggle('flip');s.addEventListener('click',t);s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
 </script></body></html>
