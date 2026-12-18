@@ -349,4 +349,15 @@ const paintBilingual=paintBranch;paintBranch=function(){paintBilingual();if(S.li
 const collectBilingual=$('#branchAction').onclick;$('#branchAction').onclick=()=>{collectBilingual();subtitle($('#branchResponse'),S.life,step);subtitle($('#memoryPop .archive-card'),S.life,step)};
 const showBilingual=showPhoto;showPhoto=function(l,i){showBilingual(l,i);subtitle($('#memoryPop .archive-card'),l,i)};
 const otherBilingual=otherPaint;otherPaint=function(){otherBilingual();subtitle($('#otherNote'),S.life==='stay'?'leave':'stay',otherStep)};
+
+function ensureChosenLetter(){
+ if(!S.life || done.size!==5)return;
+ const root=$('#archiveChosen');
+ if(root.dataset.life!==S.life || !root.querySelector('.letter-envelope')){archive(root,S.life,[0,1,2,3,4]);root.dataset.life=S.life;}
+ root.hidden=false;$('#personalReveal').hidden=false;
+}
+const finalPaint=paintBranch;paintBranch=function(){finalPaint();ensureChosenLetter();};
+const finalAction=$('#branchAction').onclick;$('#branchAction').onclick=function(){finalAction();ensureChosenLetter();if(done.size===5)$('#branchNext').textContent='Your memories & a letter ♡';};
+$('#branchNext').onclick=function(){if(!done.has(step))return;if(step<4){step++;paintBranch();return;}ensureChosenLetter();$('#personalReveal').scrollIntoView({behavior:'smooth',block:'start'});};
+const forwardOriginal=$('#forward').onclick;$('#forward').onclick=function(){ensureChosenLetter();forwardOriginal();};
 </script></body></html>
