@@ -1,0 +1,296 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Through Time · Two Doors · Exhibition</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;300;400&family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Special+Elite&display=swap" rel="stylesheet"><style>
+:root{--ink:#12100e;--ink-2:#1c1a18;--card:rgba(28,26,24,.86);--line:rgba(217,196,174,.28);--beige:#d9c4ae;--paper:#ece2d0;--muted:#a8998a;--amber:#c99a5b;
+  --f-display:"Instrument Serif","Times New Roman",serif;--f-label:"Antonio","Arial Narrow",sans-serif;--f-body:"DM Sans",system-ui,sans-serif;--f-type:"Special Elite","Courier New",monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--beige);font:300 17px/1.65 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:.95;text-transform:uppercase;color:var(--paper)}
+h1{font-size:clamp(70px,12vw,180px)}
+h2{font-size:clamp(40px,6vw,92px)}
+h3{font-size:clamp(28px,3vw,46px)}
+p{max-width:66ch}
+a{color:inherit}
+img{display:block}
+::selection{background:var(--amber);color:var(--ink)}
+
+/* film atmosphere (from the timeline) */
+.fx{position:fixed;inset:0;pointer-events:none;z-index:90}
+.fx-grain{inset:-50%;opacity:.12;mix-blend-mode:overlay;animation:grain .6s steps(6) infinite;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-6%,4%)}50%{transform:translate(5%,-7%)}75%{transform:translate(-3%,9%)}100%{transform:translate(0,0)}}
+.fx-vignette{background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);z-index:89}
+
+header{position:sticky;top:0;z-index:10;background:rgba(18,16,14,.88);backdrop-filter:blur(6px);display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;border-bottom:1px solid var(--line);font-family:var(--f-label);font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+header strong{font-weight:400;color:var(--paper)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);transition:color .3s}
+nav a:hover{color:var(--amber)}
+section{scroll-margin-top:70px}
+.wrap{padding:8vw 8vw}
+.ey{font-family:var(--f-label);font-weight:300;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.lede{margin-top:18px;font:italic clamp(19px,1.6vw,24px)/1.3 var(--f-display);color:var(--beige)}
+.hero{min-height:88vh;display:grid;grid-template-columns:1fr 1fr;position:relative;background:var(--ink)}
+.hero img{width:100%;height:88vh;object-fit:cover;filter:sepia(.7) brightness(.55) contrast(1.1)}
+.hero .overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,12,10,.95),transparent 75%);display:flex;flex-direction:column;justify-content:flex-end;padding:5vw;align-items:flex-start}
+.hero h1{text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.hero p{font:italic clamp(19px,1.8vw,26px)/1.3 var(--f-display);max-width:45ch;margin:20px 0}
+.pill{display:inline-block;border:1px solid var(--beige);padding:11px 22px;text-decoration:none;font-family:var(--f-label);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);transition:background .3s,color .3s}
+.pill:hover{background:var(--paper);color:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin-top:40px}
+.pair h3{margin:16px 0 8px}
+.dark{background:#0d0c0b}
+.gold{background:radial-gradient(ellipse at 50% 30%,#2a2119,#14110f 80%)}
+.quote{font:italic clamp(30px,5vw,70px)/1.1 var(--f-display);color:var(--paper);max-width:24ch;margin:30px auto;text-align:center}
+.question{max-width:900px;margin:auto;text-align:center}
+.question h2{font-size:clamp(35px,5vw,68px)}
+.question p{margin:20px auto}
+.answers{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:25px 0}
+button{font:400 15px var(--f-body);color:var(--beige);background:rgba(28,26,24,.6);border:1px solid var(--line);padding:11px 20px;cursor:pointer;transition:border-color .3s,background .3s,color .3s}
+button:hover{border-color:var(--beige)}
+button[aria-pressed=true]{border-color:var(--amber);background:rgba(201,154,91,.14);color:var(--amber)}
+.small{font-family:var(--f-type);font-size:13px;color:var(--muted)}
+footer{padding:40px 8vw 60px;font-size:13px;border-top:1px solid var(--line);color:var(--muted)}
+footer strong{font-family:var(--f-label);font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--paper)}
+details{margin-top:25px}
+summary{cursor:pointer;font-family:var(--f-label);letter-spacing:.2em;text-transform:uppercase}
+#result{white-space:pre-line;font-family:var(--f-type);color:var(--amber)}
+
+/* carried object */
+.carry{position:fixed;left:18px;bottom:18px;z-index:80;background:rgba(18,16,14,.88);border:1px solid var(--line);padding:8px 16px;font-family:var(--f-type);font-size:12px;color:var(--paper);opacity:0;transform:translateY(12px);transition:.4s;pointer-events:none}
+.carry.show{opacity:1;transform:none}
+
+/* memories: sepia photos + typewritten paper notes */
+.memories{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:40px}
+.mem{padding:10px 10px 0;border:0;text-align:left;display:block;width:100%;background:#efe6d4;color:#3c3026;box-shadow:0 26px 40px -22px rgba(0,0,0,.95);transition:opacity .8s,filter .8s,transform .5s}
+.mem:hover{border:0}
+.mem .im{display:block;aspect-ratio:3/2;overflow:hidden;background:#2b241d}
+.mem img{width:100%;height:100%;object-fit:cover;filter:sepia(.9) brightness(.6);transition:filter .5s}
+.mem .note{aspect-ratio:3/2;display:grid;place-items:center;padding:24px;text-align:center;font:16px/1.45 var(--f-type);color:#3c3026;background:radial-gradient(circle at 40% 30%,#f4ecdc,#dccaa9);filter:brightness(.7);transition:filter .5s}
+.mem .cap{display:block;font-family:var(--f-type);font-size:12px;color:#5b4c3d;padding:10px 2px 12px}
+button.mem[aria-pressed=true]{background:#efe6d4;color:#3c3026;transform:translateY(-6px)}
+.mem[aria-pressed=true] img{filter:sepia(.25)}
+.mem[aria-pressed=true] .note{filter:none}
+.mem[aria-pressed=true] .cap::before{content:"● kept · ";color:#a8553a}
+.memories.taken .mem{cursor:default}
+.memories.taken .mem.gone{background:rgba(239,230,212,.08);box-shadow:none}
+.memories.taken .mem.gone .im,.memories.taken .mem.gone .note{opacity:.15;filter:blur(2px) grayscale(1);transition:opacity .8s,filter .8s}
+.memories.taken .mem.gone .cap{color:#c46a4a}
+.memories.taken .mem .cap b{font-family:var(--f-label);font-weight:400;letter-spacing:.2em;text-transform:uppercase}
+
+/* doors */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin-top:40px;max-width:760px}
+.door{border:0;padding:0;text-align:left;background:none;transition:opacity .4s}
+.door:hover{border:0}
+.door img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0;margin-bottom:16px;border:1px solid var(--line);filter:sepia(.75) brightness(.55);transition:filter .5s}
+.door:hover img{filter:sepia(.3) brightness(.75)}
+.door h3{margin-bottom:6px}
+button.door[aria-pressed=true]{background:none;color:var(--beige)}
+.door[aria-pressed=true] img{border-color:var(--amber);filter:sepia(.2) brightness(.8)}
+.door[aria-pressed=true] h3{color:var(--amber)}
+.doors.chosen .door[aria-pressed=false]{opacity:.35}
+#doorNote{margin-top:26px;min-height:1.6em;font-family:var(--f-type);font-size:15px;color:var(--amber)}
+
+/* two old screens */
+.screen{position:relative;background:linear-gradient(160deg,#3a3129,#1f1a15);padding:18px;border-radius:20px;box-shadow:0 40px 70px -30px rgba(0,0,0,.9)}
+.screen img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px/20px;filter:sepia(.6) brightness(.75)}
+.screen::after{content:"";position:absolute;inset:18px;border-radius:14px/20px;background:repeating-linear-gradient(180deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px);box-shadow:inset 0 0 60px rgba(0,0,0,.85);pointer-events:none}
+.screen .cap{position:absolute;left:34px;right:34px;bottom:30px;z-index:1;color:#fff6e6;font:15px/1.4 var(--f-type);text-shadow:0 1px 8px #000;transition:opacity .6s}
+.screen.you{box-shadow:0 40px 70px -30px rgba(0,0,0,.9),0 0 0 1px var(--amber)}
+.leave-life .screen img{filter:saturate(.5) hue-rotate(170deg) sepia(.25) brightness(.7)}
+.objline{margin-top:10px;font:italic 19px/1.3 var(--f-display);color:var(--paper)}
+
+/* rebuilding: pinned typewritten notes */
+.kept{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:3vw;margin-top:40px}
+.kept article{position:relative;padding:30px 22px 18px;color:#2f251c;background:radial-gradient(circle at 40% 25%,#f1e7d3,#dccaa9);box-shadow:0 22px 34px -20px rgba(0,0,0,.9),inset 0 0 30px rgba(120,90,50,.3);transition:opacity .5s}
+.kept article::before{content:"";position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9826a,#8a3b22)}
+.kept article.let-go{opacity:.4}
+.kept h3{font-size:clamp(22px,2vw,30px);margin-bottom:14px;color:#2a2018}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.acts button{padding:5px 10px;font:400 11px var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:#5a4532;background:none;border-color:rgba(60,45,35,.4)}
+.acts button[aria-pressed=true]{background:#2f251c;color:#efe6d4;border-color:#2f251c}
+.kept .state{margin-top:12px;font:italic 17px var(--f-display);color:#7a3b22;min-height:1.4em}
+.costs article{border:1px solid var(--line);background:var(--card);padding:26px}
+.costs article.you{border-color:var(--amber)}
+.costs h3{margin:0 0 14px}
+.costs p+p{margin-top:8px}
+.costs b{font-family:var(--f-label);font-weight:400;letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--amber)}
+
+/* quiet room */
+.quiet{min-height:100vh;display:grid;place-items:center;background:#070606;text-align:center}
+.quiet p{font:italic clamp(28px,4vw,56px)/1.2 var(--f-display);color:var(--paper);opacity:0;transition:opacity 3s;margin:auto}
+.quiet.in p{opacity:1}
+
+/* house */
+.house{position:relative;width:min(420px,80vw);aspect-ratio:1;margin:40px auto 0}
+.house .inside{position:absolute;inset:0;clip-path:polygon(50% 2%,98% 42%,98% 99%,2% 99%,2% 42%)}
+.house .inside img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.55) brightness(.8);opacity:0;transition:opacity 2.4s}
+.house .inside img.on{opacity:1}
+.house svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.house polygon{fill:none;stroke:var(--paper);stroke-width:1.5;vector-effect:non-scaling-stroke}
+textarea{width:100%;min-height:100px;margin-top:14px;padding:14px;font:15px var(--f-type);color:var(--paper);background:rgba(28,26,24,.7);border:1px solid var(--line);resize:vertical}
+textarea:focus{outline:none;border-color:var(--amber)}
+
+@media(max-width:700px){
+.pair{gap:20px;grid-template-columns:1fr}
+.doors{gap:16px}
+.memories{grid-template-columns:1fr 1fr}
+.hero img{height:75vh}.hero{min-height:75vh}
+header{position:static;gap:15px;align-items:start}
+nav{gap:8px}
+.wrap{padding:65px 6vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.quiet p{transition:none}.fx-grain{animation:none}}
+
+.hero{overflow:hidden}.hero img{filter:sepia(.35) brightness(.76);animation:cinema 22s ease-in-out infinite alternate}.hero img:nth-child(2){animation-direction:alternate-reverse}.hero .overlay{background:linear-gradient(0deg,#12100e 0%,rgba(14,12,10,.18) 75%)}@keyframes cinema{from{transform:scale(1)}to{transform:scale(1.065)}}
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--amber);z-index:100;width:0}nav a.current{color:var(--paper)}.mem:hover{transform:translateY(-5px) rotate(-.5deg)}.mem img{filter:sepia(.45) brightness(.85)}.door img{filter:sepia(.25) brightness(.8)}.door:hover img{filter:none;box-shadow:0 0 55px #c99a5b33}.door{transition:opacity .4s,transform .5s}.door:hover{transform:translateY(-8px)}.door[aria-pressed=true]{transform:translateY(-8px)}
+.chapter-next{margin-top:35px;text-align:center}.scene-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:30px 0}.screen img{transition:opacity .35s;filter:sepia(.25) brightness(.85)}.leave-life .screen img{filter:sepia(.15) brightness(.85)}.screen::after{opacity:.38}.scene-note{margin:20px auto;text-align:center;min-height:3em}.object-symbol{display:block;font-size:32px;margin-bottom:8px;font-family:var(--f-display)}#objects button{min-width:120px}.quiet{min-height:70vh}.quiet p{opacity:1}.quiet .small{font:13px var(--f-type);color:var(--muted);margin:20px auto}.quiet>div{text-align:center}.reflection-summary{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px;margin:24px auto;max-width:650px;text-align:left}.reflection-summary p{margin:8px 0}.carry{pointer-events:none}.memories.taken .mem:not(.gone) img{filter:sepia(.3) brightness(.9)}button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:4px}.doorNote{min-height:3em}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="fx fx-grain" aria-hidden="true"></div><div class="fx fx-vignette" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div><header><strong>Home / Through / Time</strong><nav><a href="#foundation">Foundation</a><a href="#disruption">Disruption</a><a href="#continuity">Continuity</a><a href="#rebuilding">Rebuilding</a><a href="#door">The door</a></nav></header>
+<div class="carry" id="carry" aria-live="polite"></div>
+<main>
+<section class="hero" id="top"><img src="../assets/0.jpg" alt="Painted Vietnamese street"><img src="../assets/1.jpg" alt="Painted Toronto street"><div class="overlay"><div class="ey">An exhibition of possible lives</div><h1>Home<br>through time.</h1><p>One beginning. Two doors. No promise of how it ends.</p><a class="pill" href="#before">Begin ↓</a></div></section>
+
+<section class="wrap" id="before"><div class="question">
+  <div class="ey">Before the journey</div>
+  <h2>If your life had taken a different path, would home still mean the same thing to you?</h2>
+  <div class="answers" data-phase="before"><button>I think it would</button><button>I'm not sure</button><button>I think it would be different</button></div>
+  <p style="margin-top:60px">Pick one thing to carry with you.</p>
+  <div class="answers" id="objects"><button data-obj="mug"><span class="object-symbol" aria-hidden="true">♨</span>A mug</button><button data-obj="scarf"><span class="object-symbol" aria-hidden="true">∿</span>A scarf</button><button data-obj="recipe"><span class="object-symbol" aria-hidden="true">▤</span>A recipe card</button></div>
+  <a class="pill" href="#foundation">Continue ↓</a>
+</div></section>
+
+<section class="wrap" id="foundation">
+  <div class="ey">01 / Foundation</div>
+  <h2>Before home had a name.</h2>
+  <p class="lede">Tap the memories you want to keep.</p>
+  <div class="memories" id="wall"></div><p class="small" id="memoryCount" aria-live="polite" style="margin-top:22px">No memories selected yet.</p><div class="chapter-next"><a class="pill" href="#disruption">Time passes ↓</a></div>
+</section>
+
+<section class="wrap dark" id="disruption">
+  <div class="ey">02 / Disruption</div>
+  <h2>Life changes.<br>Even when we stay.</h2>
+  <div class="memories taken" id="takenWall"></div>
+  <p class="quote" style="margin-top:12vh">Stay, or leave?</p>
+  <div class="doors" id="doors" style="margin-left:auto;margin-right:auto">
+    <button class="door" data-life="stay" aria-pressed="false"><img src="../assets/0.jpg" alt="Vietnamese neighbourhood"><h3>Stay</h3><span class="small">The familiar becomes different.</span></button>
+    <button class="door" data-life="leave" aria-pressed="false"><img src="../assets/1.jpg" alt="Toronto street"><h3>Leave</h3><span class="small">The unfamiliar becomes possible.</span></button>
+  </div>
+  <p id="doorNote" style="text-align:center;margin-left:auto;margin-right:auto" aria-live="polite"></p><div class="chapter-next"><a class="pill" href="#continuity">Look into both lives ↓</a></div>
+</section>
+
+<section class="wrap" id="continuity">
+  <div class="ey">03 / Continuity</div>
+  <h2>Same moment. Two lives.</h2><p class="lede">Move through the day. Notice what changes, and what travels with you.</p><div class="scene-controls" id="moments"><button aria-pressed="true">07:00 · Morning</button><button aria-pressed="false">18:30 · Dinner</button><button aria-pressed="false">Years later · Belonging</button></div>
+  <div class="pair">
+    <div class="stay-life"><div class="screen" id="scrStay"><img src="../assets/2.jpg" alt="Family dinner at home"><p class="cap"></p></div><h3>Life A · Stayed</h3><p class="objline" id="objStay"></p></div>
+    <div class="leave-life"><div class="screen" id="scrLeave"><img src="../assets/3.jpg" alt="Friends sharing food in Toronto"><p class="cap"></p></div><h3>Life B · Left</h3><p class="objline" id="objLeave"></p></div>
+  </div><p class="scene-note" id="sceneNote" aria-live="polite"></p><div class="chapter-next"><a class="pill" href="#rebuilding">Make something new ↓</a></div>
+</section>
+
+<section class="wrap gold" id="rebuilding">
+  <div class="ey">04 / Rebuilding</div>
+  <h2>What will you do with what you kept?</h2>
+  <div class="kept" id="kept"></div>
+  <div class="pair costs" style="margin-top:12vh">
+    <article data-life="stay"><h3>Staying</h3><p><b>Cost:</b> watching friends leave.</p><p><b>Gave:</b> being known without explaining.</p></article>
+    <article data-life="leave"><h3>Leaving</h3><p><b>Cost:</b> the ease of your own language.</p><p><b>Gave:</b> a version of you you hadn't met yet.</p></article>
+  </div>
+  <p class="quote">Both doors took something. Both gave something.</p>
+</section>
+
+<section class="quiet" id="quiet"><div><p>Take a moment.</p><p class="small">What made either life feel like yours?</p><a class="pill" href="#door">When you are ready ↓</a></div></section>
+
+<section class="wrap" id="door"><div class="question">
+  <div class="ey">The last door</div>
+  <h2>Stay in this home, or find another?</h2>
+  <div class="answers"><button id="restart">Restart the loop</button><button id="forward">Keep going ↓</button></div>
+  <p class="small" id="loopNote"></p>
+</div></section>
+
+<section class="wrap dark" id="house"><div class="question">
+  <div class="ey">And then?</div>
+  <h2>The house stays.<br>Home keeps changing.</h2>
+  <div class="house"><div class="inside" id="inside"><img src="../assets/2.jpg" alt="" class="on"><img src="../assets/0.jpg" alt=""><img src="../assets/3.jpg" alt=""><img src="../assets/1.jpg" alt=""></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,2 98,42 98,99 2,99 2,42"/></svg></div>
+  <p style="margin-top:50px">Write a memory you haven't made yet.</p>
+  <textarea id="future" placeholder="One day, I…"></textarea>
+</div></section>
+
+<section class="wrap" id="after"><div class="question">
+  <div class="ey">After the journey</div>
+  <h2>If your life had taken a different path, would home still mean the same thing to you?</h2>
+  <div class="answers" data-phase="after"><button>I think it would</button><button>I'm not sure</button><button>I think it would be different</button></div>
+  <p id="result" aria-live="polite"></p>
+  <p style="margin-top:40px">Do you understand your first answer differently now?</p>
+  <textarea id="reflection"></textarea>
+  <div class="answers"><button id="save">Save reflection</button><a class="pill" href="#top">Back to the beginning</a></div>
+  <p class="small">Save reflection downloads a private JSON file. Nothing is sent to a server.</p>
+</div></section>
+</main>
+<footer><strong>Home Through Time / Draft 3</strong> · Jada · Irene · Kiara · Julia · Gege<details><summary>About this draft</summary><p>Combines the two doors, the two screens and one object, two lives into one walk-through, following our timeline. The lives are fictional and the illustrations are generated artwork. The physical exhibit would add sound, scent, real objects and a truly quiet room.</p></details></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S={before:null,after:null,object:null,life:null,held:new Set(),acts:{},loops:1};
+const press=(group,b)=>group.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+
+/* questions */
+$$('[data-phase]').forEach(g=>{const bs=[...g.querySelectorAll('button')];bs.forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{press(bs,b);S[g.dataset.phase]=b.textContent;$('#result').textContent=S.before&&S.after?'Before: '+S.before+'\nAfter: '+S.after:''}})});
+
+/* object */
+const OBJ={mug:['A mug','The mug sits where it always has.','The mug was the first thing you unpacked.'],
+  scarf:['A scarf','The scarf hangs by the door. It smells like everyone.','The scarf is too thin for this winter. You wear it anyway.'],
+  recipe:['A recipe card','The recipe card is stained from the same hands.','The recipe card is a photo on your phone now.']};
+const objBtns=$$('#objects button');objBtns.forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{press(objBtns,b);S.object=b.dataset.obj;const o=OBJ[S.object];$('#carry').textContent='Carrying: '+o[0].toLowerCase();$('#carry').classList.add('show');$('#objStay').textContent=o[1];$('#objLeave').textContent=o[2]}});
+
+/* memories */
+const MEM=[{img:'../assets/2.jpg',cap:'Sunday dinner'},{note:'Shoes off at the door.',cap:'A rule'},{img:'../assets/0.jpg',cap:'The street at 7am'},
+  {note:'Grandma humming while she cooks.',cap:'A sound'},{note:'The song every New Year.',cap:'A song'},{img:'../assets/3.jpg',cap:'Friends who stayed late'}];
+const card=(m,i,tag)=>`<${tag} class="mem" data-i="${i}">${m.img?`<span class="im"><img src="${m.img}" alt="${m.cap}"></span>`:`<span class="note">${m.note}</span>`}<span class="cap">${m.cap}</span></${tag}>`;
+$('#wall').innerHTML=MEM.map((m,i)=>card(m,i,'button')).join('');
+$$('#wall .mem').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{const i=+b.dataset.i;S.held.has(i)?S.held.delete(i):S.held.add(i);b.setAttribute('aria-pressed',String(S.held.has(i)));renderKept();$('#memoryCount').textContent=S.held.size+' memories selected.'}});
+
+/* disruption */
+const TAKEN={1:'Taken',2:'Faded',4:'Left behind'};let broken=false;
+function drawTaken(){broken=false;$('#takenWall').innerHTML=MEM.map((m,i)=>card(m,i,'div')).join('')}
+function breakWall(){if(broken)return;broken=true;Object.entries(TAKEN).forEach(([i,w],k)=>setTimeout(()=>{const el=$(`#takenWall .mem[data-i="${i}"]`);el.classList.add('gone');el.querySelector('.cap').innerHTML='<b>'+w+'</b>'},400+k*700))}
+drawTaken();
+
+/* doors */
+const doors=$$('#doors .door');doors.forEach(d=>d.onclick=()=>{press(doors,d);S.life=d.dataset.life;$('#doors').classList.add('chosen');
+  $('#doorNote').textContent=S.life==='stay'?'You stay. Familiar places remain, but the people and routines around you change.':'You leave. Familiar routines travel with you, but being understood takes time.';
+  $('#scrStay').classList.toggle('you',S.life==='stay');$('#scrLeave').classList.toggle('you',S.life==='leave');
+  $$('.costs article').forEach(a=>a.classList.toggle('you',a.dataset.life===S.life))});
+
+/* two screens */
+const moments=[{images:[0,1],caps:['07:00. A familiar street wakes up.','07:00. A new city wakes up.'],note:'The same hour can feel entirely different when familiar sounds and language are missing.'},{images:[2,3],caps:['18:30. Dinner with family.','18:30. Dinner with new friends.'],note:'A familiar recipe becomes a way to connect, even far from where it began.'},{images:[2,3],caps:['Years later. A tradition passed on.','Years later. A tradition shared.'],note:'Belonging can grow through continuity or through new relationships. Neither path guarantees it.'}];
+const mb=$$('#moments button');function moment(i){press(mb,mb[i]);const m=moments[i];['#scrStay','#scrLeave'].forEach((sel,k)=>{const el=$(sel);el.querySelector('img').src='../assets/'+m.images[k]+'.jpg';el.querySelector('img').alt=m.caps[k];el.querySelector('.cap').textContent=m.caps[k]});$('#sceneNote').textContent=m.note}mb.forEach((b,i)=>b.onclick=()=>moment(i));moment(0);
+
+/* rebuilding */
+const ACTS={keep:'Kept as it was.',share:'Shared. Now it belongs to someone else too.',grow:'Grown into a new ritual.','let-go':'Let go. It shaped you anyway.'};
+function renderKept(){const list=[...S.held].sort();if(!list.length){$('#kept').innerHTML='<p>No memories selected. You can return to Foundation, or continue with a new memory.</p>';return;}
+  $('#kept').innerHTML=list.map(i=>{const m=MEM[i],a=S.acts[i]||'';return `<article class="${a}" data-i="${i}"><h3>${m.note||m.cap}</h3><div class="acts">${Object.keys(ACTS).map(x=>`<button data-a="${x}" aria-pressed="${a===x}">${x.replace('-',' ')}</button>`).join('')}</div><p class="state">${a?ACTS[a]:''}</p></article>`}).join('');
+  $$('#kept .acts button').forEach(b=>b.onclick=()=>{S.acts[b.closest('article').dataset.i]=b.dataset.a;renderKept()})}
+renderKept();
+
+/* scroll triggers */
+new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;if(e.target.id==='takenWall')breakWall();else e.target.classList.add('in')}),{threshold:.35}).observe($('#takenWall'));
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.5}).observe($('#quiet'));
+
+/* last door */
+$('#restart').onclick=()=>{S.loops++;S.life=null;press(doors,null);$('#doors').classList.remove('chosen');$('#doorNote').textContent='';
+  $$('.screen,.costs article').forEach(x=>x.classList.remove('you'));drawTaken();
+  $('#loopNote').textContent='Loop '+S.loops+'. Your memories came with you.';$('#foundation').scrollIntoView()};
+$('#forward').onclick=()=>$('#house').scrollIntoView();
+
+/* house */
+let hi=0;const hs=$$('#inside img');setInterval(()=>{hs[hi].classList.remove('on');hi=(hi+1)%hs.length;hs[hi].classList.add('on')},3800);
+
+/* exhibition navigation */
+const navLinks=$$('nav a');function progress(){const max=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(max?100*scrollY/max:0)+'%';let active=null;navLinks.forEach(a=>{if($(a.getAttribute('href')).getBoundingClientRect().top<innerHeight*.45)active=a});navLinks.forEach(a=>a.classList.toggle('current',a===active))}addEventListener('scroll',progress,{passive:true});progress();
+/* save */
+$('#save').onclick=()=>{if(!S.before||!S.after){$('#result').textContent='Choose a response before and after to save a comparison.';return}
+  const data={before:S.before,after:S.after,understandDifferently:$('#reflection').value,object:S.object,firstDoor:S.life,loops:S.loops,futureMemory:$('#future').value,
+    memories:[...S.held].map(i=>({memory:MEM[i].note||MEM[i].cap,action:S.acts[i]||'none'}))};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='home-reflection.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+</script></body></html>
